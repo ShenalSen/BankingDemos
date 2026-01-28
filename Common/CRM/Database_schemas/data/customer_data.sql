@@ -1,0 +1,11 @@
+INSERT INTO customers (customer_id, username, first_name, last_name, email, phone_number, address) VALUES
+  ("1234567890", "bank_user1",  "John", "Doe", "john.doe@example.com", "123-456-7890", "123 Main St, Anytown, USA"),
+  ("1234567891", "bank_user2",  "Jane", "Smith", "jane.smith@example.com", "987-654-3210", "456 Elm St, Othertown, USA"),
+  ("1234567892", "bank_user3",  "Alice", "Johnson", "alice.johnson@example.com", "555-123-4567", "789 Pine St, Sometown, USA"),
+  ("1234567893", "bank_user4",  "Robert", "Williams", "robert.williams@example.com", "321-654-9870", "321 Maple Ave, Anytown, USA"),
+  ("1234567894", "bank_user5",  "Emily", "Brown", "emily.brown@example.com", "654-987-0123", "654 Oak St, Othertown, USA"),
+  ("1234567895", "bank_user6",  "Michael", "Miller", "michael.miller@example.com", "789-012-3456", "987 Birch Rd, Sometown, USA"),
+  ("1234567896", "bank_user7",  "Sarah", "Davis", "sarah.davis@example.com", "234-567-8901", "135 Cedar Blvd, Anytown, USA"),
+  ("1234567897", "bank_user8",  "David", "Garcia", "david.garcia@example.com", "890-123-4567", "246 Spruce Ln, Othertown, USA"),
+  ("1234567898", "bank_user9",  "Sophia", "Martinez", "sophia.martinez@example.com", "456-789-0123", "135 Elm St, Sometown, USA"),
+  ("1234567899", "bank_user10",  "James", "Anderson", "james.anderson@example.com", "567-890-1234", "864 Walnut Ave, Anytown, USA");

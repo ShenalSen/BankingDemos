@@ -1,0 +1,30 @@
+FROM node:22
+
+# Set working directory
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+RUN npm install
+
+# Copy app files
+COPY . .
+
+
+ENV VITE_API_URL=https://localhost:8246
+
+ENV VITE_WSO2_AUTH_URL=https://localhost:9446/oauth2/authorize
+ENV VITE_WSO2_TOKEN_URL=https://localhost:9446/oauth2/token
+ENV VITE_WSO2_SCOPE=openid
+
+ENV VITE_WSO2_CALLBACK_URL=http://localhost:5173/callback
+ENV VITE_WSO2_LOGOUT_REDIRECT_URL=http://localhost:5173/logout
+
+ENV VITE_WSO2_CLIENT_ID=kHjEgForTBnnFaFVEUYrhHSwjNsa
+ENV VITE_WSO2_CLIENT_SECRET=LvRqsl1_gTJkomGfmVJ2HgGeWUAa
+
+# Expose Vite's dev port
+EXPOSE 5173
+
+# Start Vite dev server on all interfaces
+CMD ["npm", "run", "dev", "--", "--host"]

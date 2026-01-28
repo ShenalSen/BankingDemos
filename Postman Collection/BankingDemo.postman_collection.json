@@ -1,0 +1,2561 @@
+{
+	"info": {
+		"_postman_id": "2df0d713-1640-434c-a36f-0933c4900b9b",
+		"name": "Banking Demo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22449486"
+	},
+	"item": [
+		{
+			"name": "CIB",
+			"item": [
+				{
+					"name": "Credit Score Request",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"request_purpose\": \"Credit Card Application\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9091/cib/creditscore",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9091",
+							"path": [
+								"cib",
+								"creditscore"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Core Bank",
+			"item": [
+				{
+					"name": "Get the user info on finding the user id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9095/cbs/users/search?first_name=John&last_name=Doe&social_security_number=123-45-6789",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9095",
+							"path": [
+								"cbs",
+								"users",
+								"search"
+							],
+							"query": [
+								{
+									"key": "first_name",
+									"value": "John"
+								},
+								{
+									"key": "last_name",
+									"value": "Doe"
+								},
+								{
+									"key": "social_security_number",
+									"value": "123-45-6789"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get the credit rating",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9095/cbs/credit_rating?user_id=1234567890",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9095",
+							"path": [
+								"cbs",
+								"credit_rating"
+							],
+							"query": [
+								{
+									"key": "user_id",
+									"value": "1234567890"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Credit Card Authorization Request",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"merchant_id\": \"MERCHANT123\",\r\n    \"amount\": 100.00,\r\n    \"currency\": \"USD\",\r\n    \"credit_card_number\": \"**** **** **** 3456\",\r\n    \"expiry_date\": \"12/24\",\r\n    \"cvv\": \"123\",\r\n    \"timestamp\": \"2023-11-10T12:30:00Z\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9095/cbs/cc/auth",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9095",
+							"path": [
+								"cbs",
+								"cc",
+								"auth"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Business Rules Engine",
+			"item": [
+				{
+					"name": "Request to Validate Credit Limit",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user_id\": \"1234567890\",\r\n    \"credit_score\": 720,\r\n    \"credit_rating\": \"Good\",\r\n    \"requested_credit_limit\": 12000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9094/bre/validate/credit_limit",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9094",
+							"path": [
+								"bre",
+								"validate",
+								"credit_limit"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CMS",
+			"item": [
+				{
+					"name": "Basic Credit Card Request",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"customer_id\": \"1234567890\",\r\n    \"name\": \"John Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\":\"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"annual_income\": \"60000\",\r\n    \"credit_limit\": \"5000\",\r\n    \"employment_status\": \"Employed\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9090/cms/creditcardrequest_application",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9090",
+							"path": [
+								"cms",
+								"creditcardrequest_application"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Credit Card Request Check Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9090/cms/creditcardrequest_application/505469",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9090",
+							"path": [
+								"cms",
+								"creditcardrequest_application",
+								"505469"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "FRM",
+			"item": [
+				{
+					"name": "Fraud Analysis",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"merchant_id\": \"MERCHANT123\",\r\n  \"amount\": 100.00,\r\n  \"currency\": \"USD\",\r\n  \"card_number\": \"1234-5678-9012-3456\",\r\n  \"expiry_date\": \"12/24\",\r\n  \"cvv\": \"123\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9096/frm/validate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9096",
+							"path": [
+								"frm",
+								"validate"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Usecase_1_CreditCard_Request_and_approval",
+			"item": [
+				{
+					"name": "Credit Card Request And Approval (Version 1) - Local MI",
+					"item": [
+						{
+							"name": "Credit Card Request Approval (Approved)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/bank/creditCardRequest",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"bank",
+										"creditCardRequest"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Credit Card Request Approval (Rejected)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"johnsmith@email.com\",\r\n    \"social_security_number\": \"123-45-6788\",\r\n    \"phone\": \"123-456-7891\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/bank/creditCardRequest",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"bank",
+										"creditCardRequest"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Invalid User",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"Mark\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"marksmith@email.com\",\r\n    \"social_security_number\": \"123-45-6778\",\r\n    \"phone\": \"123-456-7791\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"UnEmployed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/bank/creditCardRequest",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"bank",
+										"creditCardRequest"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credit Card Request And Approval (Version 2) - Local MI",
+					"item": [
+						{
+							"name": "Automated Approval",
+							"item": [
+								{
+									"name": "Credit Card Request(Granted)",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/request",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"request"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Credit Card Request(Rejected)",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"johnsmith@email.com\",\r\n    \"social_security_number\": \"123-45-6788\",\r\n    \"phone\": \"123-456-7891\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/request",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"request"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Manally Approval",
+							"item": [
+								{
+									"name": "start workflow",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\",\r\n    \"isWorkflowAutomated\": false\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/workflow/start",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"workflow",
+												"start"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "approval steps",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "// steps\r\n// CIB Approval -> Credit Rating Approval -> Credit Limit Approval\r\n{\r\n    \"isApproved\": true,\r\n    \"application_id\": \"c873cf39-b966-4984-8d58-ba6ee1718b63\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/workflow",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"workflow"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Invalid User",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"Mark\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"marksmith@email.com\",\r\n    \"social_security_number\": \"123-45-6778\",\r\n    \"phone\": \"123-456-7791\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"UnEmployed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCardRequest/request",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCardRequest",
+										"request"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credit Card Request And Approval (Version 1) - Local MI",
+					"item": [
+						{
+							"name": "Credit Card Request Approval (Approved)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/bank/creditCardRequest",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"bank",
+										"creditCardRequest"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Credit Card Request Approval (Rejected)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"johnsmith@email.com\",\r\n    \"social_security_number\": \"123-45-6788\",\r\n    \"phone\": \"123-456-7891\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/bank/creditCardRequest",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"bank",
+										"creditCardRequest"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Invalid User",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"Mark\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"marksmith@email.com\",\r\n    \"social_security_number\": \"123-45-6778\",\r\n    \"phone\": \"123-456-7791\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"UnEmployed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/bank/creditCardRequest",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"bank",
+										"creditCardRequest"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credit Card Request And Approval (Version 2) - Local MI",
+					"item": [
+						{
+							"name": "Automated Approval",
+							"item": [
+								{
+									"name": "Credit Card Request(Granted)",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/request",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"request"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Credit Card Request(Rejected)",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"johnsmith@email.com\",\r\n    \"social_security_number\": \"123-45-6788\",\r\n    \"phone\": \"123-456-7891\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/request",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"request"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Manally Approval",
+							"item": [
+								{
+									"name": "start workflow",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\",\r\n    \"isWorkflowAutomated\": false\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/workflow/start",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"workflow",
+												"start"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "approval steps",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "// steps\r\n// CIB Approval -> Credit Rating Approval -> Credit Limit Approval\r\n{\r\n    \"isApproved\": true,\r\n    \"application_id\": \"c873cf39-b966-4984-8d58-ba6ee1718b63\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCardRequest/workflow",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCardRequest",
+												"workflow"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Invalid User",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"Mark\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"marksmith@email.com\",\r\n    \"social_security_number\": \"123-45-6778\",\r\n    \"phone\": \"123-456-7791\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"UnEmployed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCardRequest/request",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCardRequest",
+										"request"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Usecase_2_CreditCard_Payment",
+			"item": [
+				{
+					"name": "Credit Card Payment - Local MI",
+					"item": [
+						{
+							"name": "Credit Card Payment (Success)",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3456\",\r\n    \"expirationDate\": \"12/24\",\r\n    \"cvv\": \"123\"\r\n  },\r\n  \"amount\": 100.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT123\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Credit Card Payment (Success)",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3456\",\r\n    \"expirationDate\": \"12/24\",\r\n    \"cvv\": \"123\"\r\n  },\r\n  \"amount\": 100.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT123\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCard/payment",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCard",
+												"payment"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "server",
+											"value": "ballerina"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": ""
+										},
+										{
+											"key": "Access-Control-Allow-Methods",
+											"value": "POST"
+										},
+										{
+											"key": "Access-Control-Allow-Headers",
+											"value": ""
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=UTF-8"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 26 May 2025 05:25:43 GMT"
+										},
+										{
+											"key": "Transfer-Encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Payment successful\",\n    \"transactionId\": \"TXN123456789\",\n    \"amount\": \"100.0\",\n    \"currency\": \"USD\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Credit Card Payment (Failed)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3457\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"456\"\r\n  },\r\n  \"amount\": 90.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT789\",\r\n  \"merchant_name\": \"Example Store1\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976504651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Credit Card Payment (Failed)",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3455\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"456\"\r\n  },\r\n  \"amount\": 90.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT789\",\r\n  \"merchant_name\": \"Example Store1\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976504651\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCard/payment",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCard",
+												"payment"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "server",
+											"value": "ballerina"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": ""
+										},
+										{
+											"key": "Access-Control-Allow-Methods",
+											"value": "POST"
+										},
+										{
+											"key": "Access-Control-Allow-Headers",
+											"value": ""
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=UTF-8"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 26 May 2025 05:25:49 GMT"
+										},
+										{
+											"key": "Transfer-Encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"failure\",\n    \"message\": \"Payment failed. Insufficient funds.\",\n    \"error\": {\n        \"code\": \"INSUFFICIENT_FUNDS\",\n        \"description\": \"The account has insufficient funds to process the payment.\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Credit Card Payment (Fraudery detected)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n     \"number\": \"1234-5678-9012-3458\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"678\"\r\n  },\r\n  \"amount\": 150.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT678\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Credit Card Payment (Fraudery detected)",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3890\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"678\"\r\n  },\r\n  \"amount\": 150.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT678\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCard/payment",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCard",
+												"payment"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "server",
+											"value": "ballerina"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": ""
+										},
+										{
+											"key": "Access-Control-Allow-Methods",
+											"value": "POST"
+										},
+										{
+											"key": "content-encoding",
+											"value": "gzip"
+										},
+										{
+											"key": "Access-Control-Allow-Headers",
+											"value": ""
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=UTF-8"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 26 May 2025 05:29:39 GMT"
+										},
+										{
+											"key": "Transfer-Encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"declined\",\n    \"message\": \"Transaction declined. High-risk indicators detected.\",\n    \"reason\": \"Unusual spending pattern\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Credit Card Payment - Local MI",
+					"item": [
+						{
+							"name": "Credit Card Payment (Success)",
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3456\",\r\n    \"expirationDate\": \"12/24\",\r\n    \"cvv\": \"123\"\r\n  },\r\n  \"amount\": 100.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT123\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Credit Card Payment (Success)",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3456\",\r\n    \"expirationDate\": \"12/24\",\r\n    \"cvv\": \"123\"\r\n  },\r\n  \"amount\": 100.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT123\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCard/payment",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCard",
+												"payment"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "server",
+											"value": "ballerina"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": ""
+										},
+										{
+											"key": "Access-Control-Allow-Methods",
+											"value": "POST"
+										},
+										{
+											"key": "Access-Control-Allow-Headers",
+											"value": ""
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=UTF-8"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 26 May 2025 05:25:43 GMT"
+										},
+										{
+											"key": "Transfer-Encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Payment successful\",\n    \"transactionId\": \"TXN123456789\",\n    \"amount\": \"100.0\",\n    \"currency\": \"USD\"\n}"
+								}
+							]
+						},
+						{
+							"name": "Credit Card Payment (Failed)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3457\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"456\"\r\n  },\r\n  \"amount\": 90.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT789\",\r\n  \"merchant_name\": \"Example Store1\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976504651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Credit Card Payment (Failed)",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3455\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"456\"\r\n  },\r\n  \"amount\": 90.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT789\",\r\n  \"merchant_name\": \"Example Store1\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976504651\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCard/payment",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCard",
+												"payment"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "server",
+											"value": "ballerina"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": ""
+										},
+										{
+											"key": "Access-Control-Allow-Methods",
+											"value": "POST"
+										},
+										{
+											"key": "Access-Control-Allow-Headers",
+											"value": ""
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=UTF-8"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 26 May 2025 05:25:49 GMT"
+										},
+										{
+											"key": "Transfer-Encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"failure\",\n    \"message\": \"Payment failed. Insufficient funds.\",\n    \"error\": {\n        \"code\": \"INSUFFICIENT_FUNDS\",\n        \"description\": \"The account has insufficient funds to process the payment.\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Credit Card Payment (Fraudery detected)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n     \"number\": \"1234-5678-9012-3458\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"678\"\r\n  },\r\n  \"amount\": 150.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT678\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Credit Card Payment (Fraudery detected)",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3890\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"678\"\r\n  },\r\n  \"amount\": 150.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT678\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:8290/creditCard/payment",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "8290",
+											"path": [
+												"creditCard",
+												"payment"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "server",
+											"value": "ballerina"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": ""
+										},
+										{
+											"key": "Access-Control-Allow-Methods",
+											"value": "POST"
+										},
+										{
+											"key": "content-encoding",
+											"value": "gzip"
+										},
+										{
+											"key": "Access-Control-Allow-Headers",
+											"value": ""
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json; charset=UTF-8"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 26 May 2025 05:29:39 GMT"
+										},
+										{
+											"key": "Transfer-Encoding",
+											"value": "chunked"
+										},
+										{
+											"key": "Connection",
+											"value": "keep-alive"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"status\": \"declined\",\n    \"message\": \"Transaction declined. High-risk indicators detected.\",\n    \"reason\": \"Unusual spending pattern\"\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Usecase_3_CreditCard_Status_tracking",
+			"item": [
+				{
+					"name": "Credit Card Status Tracking - Local MI",
+					"item": [
+						{
+							"name": "Track status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8290/creditcardrequest_application/status/505469",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditcardrequest_application",
+										"status",
+										"505469"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Credit Card Status Tracking - Local MI",
+					"item": [
+						{
+							"name": "Track status",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8290/creditcardrequest_application/status/505469",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditcardrequest_application",
+										"status",
+										"505469"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Usecase_4_CustomerAPI",
+			"item": [
+				{
+					"name": "Customer API - Local",
+					"item": [
+						{
+							"name": "add customer",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"bankuser1\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@example.com\",\r\n    \"phone_number\": \"1234567890\",\r\n    \"address\": \"123 Main Street, City, State, Country\",\r\n    \"password\":\"user123\",\r\n    \"role\":\"bank_user_role\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/crm/customers",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get all customers",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"first_name\": \"John\",\r\n  \"last_name\": \"Doe\",\r\n  \"email\": \"johndoe@example.com\",\r\n  \"phone_number\": \"1234567890\",\r\n  \"address\": \"123 Main Street, City, State, Country\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/crm/customers",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get customer",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:9092/crm/customers/1234567890",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers",
+										"1234567890"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update user details",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"address\": \"456 New Street, City, State, Country\",\r\n    \"email\": \"john@example.com\",\r\n    \"phone_number\": \"9876543210\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/crm/customers/1234567892",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers",
+										"1234567892"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "remove a customer",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:9092/crm/customers/1234567891",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers",
+										"1234567891"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Customer API - Local",
+					"item": [
+						{
+							"name": "add customer",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"bankuser1\",\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@example.com\",\r\n    \"phone_number\": \"1234567890\",\r\n    \"address\": \"123 Main Street, City, State, Country\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/crm/customers",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get all customers",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"first_name\": \"John\",\r\n  \"last_name\": \"Doe\",\r\n  \"email\": \"johndoe@example.com\",\r\n  \"phone_number\": \"1234567890\",\r\n  \"address\": \"123 Main Street, City, State, Country\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/crm/customers",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get customer",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:9092/crm/customers/1234567890",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers",
+										"1234567890"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update user details",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"address\": \"456 New Street, City, State, Country\",\r\n    \"email\": \"john@example.com\",\r\n    \"phone_number\": \"9876543210\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/crm/customers/1234567892",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers",
+										"1234567892"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "remove a customer",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:9092/crm/customers/1234567891",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"crm",
+										"customers",
+										"1234567891"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Usecase_5_AccountsAPI",
+			"item": [
+				{
+					"name": "Accounts API",
+					"item": [
+						{
+							"name": "create account",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\": \"1234567892\",\r\n    \"account_type\": \"saving\",\r\n    \"currency\": \"USD\",\r\n    \"initial_balance\": 10009\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "success",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"customer_id\":\"1234567892\",\r\n    \"account_type\":\"saving\",\r\n    \"currency\":\"USD\",\r\n    \"initial_balance\":1000.0\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9093/accounts",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9093",
+											"path": [
+												"accounts"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 05:55:42 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "175"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"account_id\": \"a428ba1d-7\",\n    \"account_type\": \"saving\",\n    \"currency\": \"USD\",\n    \"balance\": 1000,\n    \"created_at\": \"2025-05-05T05:55:42.086949541Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567892\"\n}"
+								}
+							]
+						},
+						{
+							"name": "get all accounts",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\": \"1234567892\",\r\n    \"account_type\": \"saving\",\r\n    \"currency\": \"USD\",\r\n    \"initial_balance\": 1000.0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "success",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"customer_id\":\"1234567892\",\r\n    \"account_type\":\"saving\",\r\n    \"currency\":\"USD\",\r\n    \"initial_balance\":1000.0\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9093/accounts",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9093",
+											"path": [
+												"accounts"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 05:55:42 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "175"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"account_id\": \"a428ba1d-7\",\n    \"account_type\": \"saving\",\n    \"currency\": \"USD\",\n    \"balance\": 1000,\n    \"created_at\": \"2025-05-05T05:55:42.086949541Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567892\"\n}"
+								}
+							]
+						},
+						{
+							"name": "get account",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:9093/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "success",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:9093/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9093",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 05:57:12 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "175"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"account_id\": \"43c51b6b-1\",\n    \"account_type\": \"savings\",\n    \"currency\": \"USD\",\n    \"balance\": 5000,\n    \"created_at\": \"2023-10-01T10:00:00Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567891\"\n}"
+								}
+							]
+						},
+						{
+							"name": "update account details",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    // Deposit (amount > 0)\r\n    // Withdrawal (amount < 0)\r\n    \"amount\":-100\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "change account type",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"account_type\": \"checking\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9092/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9092",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 06:10:57 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "43"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Account updated successfully\"\n}"
+								},
+								{
+									"name": "change account status",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    // ACTIVE or DISABLED\r\n    \"status\":\"DISABLED\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9092/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9092",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 06:12:55 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "44"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Account disabled successfully\"\n}"
+								},
+								{
+									"name": "deposit money",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    // Deposit (amount > 0)\r\n    // Withdrawal (amount < 0)\r\n    \"amount\":100\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9092/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9092",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 06:14:52 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "33"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Deposit successful\"\n}"
+								}
+							]
+						},
+						{
+							"name": "transfer funds",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"fromAccountNumber\": \"43c51b6b-1\",\r\n    \"toAccountNumber\": \"cdb12884-a\",\r\n    \"amount\": 100.0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/transfers",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"transfers"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Accounts API",
+					"item": [
+						{
+							"name": "create account",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\": \"1234567892\",\r\n    \"account_type\": \"saving\",\r\n    \"currency\": \"USD\",\r\n    \"initial_balance\": 10009\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "success",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"customer_id\":\"1234567892\",\r\n    \"account_type\":\"saving\",\r\n    \"currency\":\"USD\",\r\n    \"initial_balance\":1000.0\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9093/accounts",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9093",
+											"path": [
+												"accounts"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 05:55:42 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "175"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"account_id\": \"a428ba1d-7\",\n    \"account_type\": \"saving\",\n    \"currency\": \"USD\",\n    \"balance\": 1000,\n    \"created_at\": \"2025-05-05T05:55:42.086949541Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567892\"\n}"
+								}
+							]
+						},
+						{
+							"name": "get all accounts",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"customer_id\": \"1234567892\",\r\n    \"account_type\": \"saving\",\r\n    \"currency\": \"USD\",\r\n    \"initial_balance\": 1000.0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "success",
+									"originalRequest": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"customer_id\":\"1234567892\",\r\n    \"account_type\":\"saving\",\r\n    \"currency\":\"USD\",\r\n    \"initial_balance\":1000.0\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9093/accounts",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9093",
+											"path": [
+												"accounts"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 05:55:42 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "175"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"account_id\": \"a428ba1d-7\",\n    \"account_type\": \"saving\",\n    \"currency\": \"USD\",\n    \"balance\": 1000,\n    \"created_at\": \"2025-05-05T05:55:42.086949541Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567892\"\n}"
+								}
+							]
+						},
+						{
+							"name": "get account",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:9093/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "success",
+									"originalRequest": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:9093/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9093",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 05:57:12 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "175"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"account_id\": \"43c51b6b-1\",\n    \"account_type\": \"savings\",\n    \"currency\": \"USD\",\n    \"balance\": 5000,\n    \"created_at\": \"2023-10-01T10:00:00Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567891\"\n}"
+								}
+							]
+						},
+						{
+							"name": "update account details",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    // Deposit (amount > 0)\r\n    // Withdrawal (amount < 0)\r\n    \"amount\":-100\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "change account type",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"account_type\": \"checking\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9092/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9092",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 06:10:57 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "43"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Account updated successfully\"\n}"
+								},
+								{
+									"name": "change account status",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    // ACTIVE or DISABLED\r\n    \"status\":\"DISABLED\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9092/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9092",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 06:12:55 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "44"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Account disabled successfully\"\n}"
+								},
+								{
+									"name": "deposit money",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    // Deposit (amount > 0)\r\n    // Withdrawal (amount < 0)\r\n    \"amount\":100\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "http://localhost:9092/accounts/43c51b6b-1",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "9092",
+											"path": [
+												"accounts",
+												"43c51b6b-1"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Date",
+											"value": "Mon, 05 May 2025 06:14:52 GMT"
+										},
+										{
+											"key": "Content-Length",
+											"value": "33"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Deposit successful\"\n}"
+								}
+							]
+						},
+						{
+							"name": "transfer funds",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"fromAccountNumber\": \"43c51b6b-1\",\r\n    \"toAccountNumber\": \"cdb12884-a\",\r\n    \"amount\": 100.0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/transfers",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"transfers"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

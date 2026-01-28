@@ -1,0 +1,426 @@
+{
+	"info": {
+		"_postman_id": "ec7bd38f-157c-41e9-9d24-508f4d9f9a48",
+		"name": "Usecase_5_AccountsAPI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22449486"
+	},
+	"item": [
+		{
+			"name": "Accounts API",
+			"item": [
+				{
+					"name": "create account",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"customer_id\": \"1234567892\",\r\n    \"account_type\": \"saving\",\r\n    \"currency\": \"USD\",\r\n    \"initial_balance\": 10009\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9093/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9093",
+							"path": [
+								"accounts"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"customer_id\":\"1234567892\",\r\n    \"account_type\":\"saving\",\r\n    \"currency\":\"USD\",\r\n    \"initial_balance\":1000.0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 05 May 2025 05:55:42 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "175"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"account_id\": \"a428ba1d-7\",\n    \"account_type\": \"saving\",\n    \"currency\": \"USD\",\n    \"balance\": 1000,\n    \"created_at\": \"2025-05-05T05:55:42.086949541Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567892\"\n}"
+						}
+					]
+				},
+				{
+					"name": "get all accounts",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"customer_id\": \"1234567892\",\r\n    \"account_type\": \"saving\",\r\n    \"currency\": \"USD\",\r\n    \"initial_balance\": 1000.0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9093/accounts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9093",
+							"path": [
+								"accounts"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"customer_id\":\"1234567892\",\r\n    \"account_type\":\"saving\",\r\n    \"currency\":\"USD\",\r\n    \"initial_balance\":1000.0\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9093/accounts",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 05 May 2025 05:55:42 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "175"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"account_id\": \"a428ba1d-7\",\n    \"account_type\": \"saving\",\n    \"currency\": \"USD\",\n    \"balance\": 1000,\n    \"created_at\": \"2025-05-05T05:55:42.086949541Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567892\"\n}"
+						}
+					]
+				},
+				{
+					"name": "get account",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:9093/accounts/43c51b6b-1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9093",
+							"path": [
+								"accounts",
+								"43c51b6b-1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:9093/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9093",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 05 May 2025 05:57:12 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "175"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"account_id\": \"43c51b6b-1\",\n    \"account_type\": \"savings\",\n    \"currency\": \"USD\",\n    \"balance\": 5000,\n    \"created_at\": \"2023-10-01T10:00:00Z\",\n    \"status\": \"ACTIVE\",\n    \"customer_id\": \"1234567891\"\n}"
+						}
+					]
+				},
+				{
+					"name": "update account details",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    // Deposit (amount > 0)\r\n    // Withdrawal (amount < 0)\r\n    \"amount\":-100\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9093/accounts/43c51b6b-1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9093",
+							"path": [
+								"accounts",
+								"43c51b6b-1"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "change account type",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"account_type\": \"checking\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 05 May 2025 06:10:57 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "43"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Account updated successfully\"\n}"
+						},
+						{
+							"name": "change account status",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    // ACTIVE or DISABLED\r\n    \"status\":\"DISABLED\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 05 May 2025 06:12:55 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "44"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Account disabled successfully\"\n}"
+						},
+						{
+							"name": "deposit money",
+							"originalRequest": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    // Deposit (amount > 0)\r\n    // Withdrawal (amount < 0)\r\n    \"amount\":100\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:9092/accounts/43c51b6b-1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "9092",
+									"path": [
+										"accounts",
+										"43c51b6b-1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 05 May 2025 06:14:52 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Deposit successful\"\n}"
+						}
+					]
+				},
+				{
+					"name": "transfer funds",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fromAccountNumber\": \"43c51b6b-1\",\r\n    \"toAccountNumber\": \"cdb12884-a\",\r\n    \"amount\": 100.0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:9093/transfers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "9093",
+							"path": [
+								"transfers"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

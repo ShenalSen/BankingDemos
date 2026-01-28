@@ -1,0 +1,292 @@
+{
+	"info": {
+		"_postman_id": "236e3a67-a844-450d-93e6-7cca8c99dee3",
+		"name": "Usecase_1_CreditCard_Request_and_approval",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22449486"
+	},
+	"item": [
+		{
+			"name": "Credit Card Request And Approval (Version 1) - Local MI",
+			"item": [
+				{
+					"name": "Credit Card Request Approval (Approved)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8290/bank/creditCardRequest",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8290",
+							"path": [
+								"bank",
+								"creditCardRequest"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Credit Card Request Approval (Rejected)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"johnsmith@email.com\",\r\n    \"social_security_number\": \"123-45-6788\",\r\n    \"phone\": \"123-456-7891\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8290/bank/creditCardRequest",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8290",
+							"path": [
+								"bank",
+								"creditCardRequest"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Invalid User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\": \"Mark\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"marksmith@email.com\",\r\n    \"social_security_number\": \"123-45-6778\",\r\n    \"phone\": \"123-456-7791\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"UnEmployed\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8290/bank/creditCardRequest",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8290",
+							"path": [
+								"bank",
+								"creditCardRequest"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Credit Card Request And Approval (Version 2) - Local MI",
+			"item": [
+				{
+					"name": "Automated Approval",
+					"item": [
+						{
+							"name": "Credit Card Request(Granted)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCardRequest/request",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCardRequest",
+										"request"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Credit Card Request(Rejected)",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"johnsmith@email.com\",\r\n    \"social_security_number\": \"123-45-6788\",\r\n    \"phone\": \"123-456-7891\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"Employed\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCardRequest/request",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCardRequest",
+										"request"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Manally Approval",
+					"item": [
+						{
+							"name": "start workflow",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"first_name\": \"John\",\r\n    \"last_name\": \"Doe\",\r\n    \"email\": \"johndoe@email.com\",\r\n    \"social_security_number\": \"123-45-6789\",\r\n    \"phone\": \"123-456-7890\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 10000,\r\n    \"annual_income\": 50000,\r\n    \"employment_status\": \"Employed\",\r\n    \"isWorkflowAutomated\": false\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCardRequest/workflow/start",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCardRequest",
+										"workflow",
+										"start"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "approval steps",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "// steps\r\n// CIB Approval -> Credit Rating Approval -> Credit Limit Approval\r\n{\r\n    \"isApproved\": true,\r\n    \"application_id\": \"c873cf39-b966-4984-8d58-ba6ee1718b63\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCardRequest/workflow",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCardRequest",
+										"workflow"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Invalid User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\": \"Mark\",\r\n    \"last_name\": \"Smith\",\r\n    \"email\": \"marksmith@email.com\",\r\n    \"social_security_number\": \"123-45-6778\",\r\n    \"phone\": \"123-456-7791\",\r\n    \"address\": \"123 Main Street, Cityville, USA\",\r\n    \"credit_limit\": 12000,\r\n    \"annual_income\": 60000,\r\n    \"employment_status\": \"UnEmployed\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8290/creditCardRequest/request",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8290",
+							"path": [
+								"creditCardRequest",
+								"request"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "application_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

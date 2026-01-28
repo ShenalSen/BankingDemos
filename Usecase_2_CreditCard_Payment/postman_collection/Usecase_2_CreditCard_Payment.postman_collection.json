@@ -1,0 +1,313 @@
+{
+	"info": {
+		"_postman_id": "27fc8189-ec2f-4318-b3f8-1c973bbcc989",
+		"name": "Usecase_2_CreditCard_Payment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22449486"
+	},
+	"item": [
+		{
+			"name": "Credit Card Payment - Local MI",
+			"item": [
+				{
+					"name": "Credit Card Payment (Success)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3456\",\r\n    \"expirationDate\": \"12/24\",\r\n    \"cvv\": \"123\"\r\n  },\r\n  \"amount\": 100.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT123\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8290/creditCard/payment",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8290",
+							"path": [
+								"creditCard",
+								"payment"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Credit Card Payment (Success)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3456\",\r\n    \"expirationDate\": \"12/24\",\r\n    \"cvv\": \"123\"\r\n  },\r\n  \"amount\": 100.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT123\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "server",
+									"value": "ballerina"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": ""
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "POST"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": ""
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=UTF-8"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 26 May 2025 05:25:43 GMT"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"Payment successful\",\n    \"transactionId\": \"TXN123456789\",\n    \"amount\": \"100.0\",\n    \"currency\": \"USD\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Credit Card Payment (Failed)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3457\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"456\"\r\n  },\r\n  \"amount\": 90.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT789\",\r\n  \"merchant_name\": \"Example Store1\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976504651\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8290/creditCard/payment",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8290",
+							"path": [
+								"creditCard",
+								"payment"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Credit Card Payment (Failed)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3455\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"456\"\r\n  },\r\n  \"amount\": 90.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT789\",\r\n  \"merchant_name\": \"Example Store1\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976504651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "server",
+									"value": "ballerina"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": ""
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "POST"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": ""
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=UTF-8"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 26 May 2025 05:25:49 GMT"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"failure\",\n    \"message\": \"Payment failed. Insufficient funds.\",\n    \"error\": {\n        \"code\": \"INSUFFICIENT_FUNDS\",\n        \"description\": \"The account has insufficient funds to process the payment.\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Credit Card Payment (Fraudery detected)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"creditCard\": {\r\n     \"number\": \"1234-5678-9012-3458\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"678\"\r\n  },\r\n  \"amount\": 150.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT678\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8290/creditCard/payment",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8290",
+							"path": [
+								"creditCard",
+								"payment"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Credit Card Payment (Fraudery detected)",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"creditCard\": {\r\n    \"number\": \"1234-5678-9012-3890\",\r\n    \"expirationDate\": \"12/23\",\r\n    \"cvv\": \"678\"\r\n  },\r\n  \"amount\": 150.00,\r\n  \"currency\": \"USD\",\r\n  \"merchant_id\": \"MERCHANT678\",\r\n  \"merchant_name\": \"Example Store\",\r\n  \"timestamp\": \"2023-11-10T12:30:00Z\",\r\n  \"order_reference\":\"123568976514651\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8290/creditCard/payment",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8290",
+									"path": [
+										"creditCard",
+										"payment"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "server",
+									"value": "ballerina"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": ""
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "POST"
+								},
+								{
+									"key": "content-encoding",
+									"value": "gzip"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": ""
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=UTF-8"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 26 May 2025 05:29:39 GMT"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"status\": \"declined\",\n    \"message\": \"Transaction declined. High-risk indicators detected.\",\n    \"reason\": \"Unusual spending pattern\"\n}"
+						}
+					]
+				}
+			]
+		}
+	]
+}

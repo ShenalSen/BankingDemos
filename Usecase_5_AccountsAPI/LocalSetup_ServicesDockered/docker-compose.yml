@@ -1,0 +1,46 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: accounts-api-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: banking_db
+      MYSQL_USER: bank_user
+      MYSQL_PASSWORD: bank_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ../../Common/CoreBank/Database_schemas/schemas/account_schema.sql:/docker-entrypoint-initdb.d/schemas/account_schema.sql
+      - ../../Common/CoreBank/Database_schemas/data/account_data.sql:/docker-entrypoint-initdb.d/data/account_data.sql
+      - ./init.sh:/docker-entrypoint-initdb.d/init.sh
+    healthcheck:
+      test: "mysql --user=$$MYSQL_USER --password=$$MYSQL_PASSWORD --execute \"SHOW TABLES FROM $$MYSQL_DATABASE;\" || exit 1"
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    networks:
+      - backend-network
+
+  digital-wallet:
+    image: digital-wallet
+    container_name: digital-wallet
+    ports:
+      - "9093:9093"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: banking_db
+      DB_USER: bank_user
+      DB_PASSWORD: bank_password
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: on-failure
+    networks:
+      - backend-network
+
+networks:
+  backend-network:
+    driver: bridge

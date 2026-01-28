@@ -1,0 +1,21 @@
+FROM golang:1.24
+
+ENV CACHEBUST=1
+# Set destination for COPY
+WORKDIR /app
+
+# Download Go modules
+COPY DigitalWallet/go.mod DigitalWallet/go.sum ./
+RUN go mod download
+
+# Copy the source code. Note the slash at the end, as explained in
+COPY DigitalWallet/*.go ./
+COPY Config.toml ./
+
+# Build
+RUN CGO_ENABLED=0 GOOS=linux go build -o /docker-gs-ping
+
+EXPOSE 9093
+
+# Run
+CMD ["/docker-gs-ping"]

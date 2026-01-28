@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="WorkflowSeq" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+    <property expression="json-eval($.name)" name="name" scope="default" type="STRING"/>
+    <payloadFactory media-type="json">
+        <format>{
+            "customer_id": "$1",
+            "applicant_name": "$2",
+            "ssn": "$3",
+            "email": "$4",
+            "phone": "$5",
+            "address": "$6",
+            "credit_limit_requested": "$7",
+            "annual_income": "$8",
+            "employment_status": "$9"
+            }</format>
+        <args>
+            <arg evaluator="xml" expression="get-property('uri.var.user_id')"/>
+            <arg evaluator="xml" expression="get-property('name')"/>
+            <arg evaluator="xml" expression="get-property('uri.var.social_security_number')"/>
+            <arg evaluator="xml" expression="get-property('email')"/>
+            <arg evaluator="xml" expression="get-property('phone')"/>
+            <arg evaluator="xml" expression="get-property('address')"/>
+            <arg evaluator="xml" expression="get-property('creditLimit')"/>
+            <arg evaluator="xml" expression="get-property('annualIncome')"/>
+            <arg evaluator="xml" expression="get-property('employmentStatus')"/>
+        </args>
+    </payloadFactory>
+    <log category="INFO" level="full"/>
+    <property name="Content-Encoding" scope="transport" action="remove"/>
+    <call>
+        <endpoint key="StartWorkflowEP"/>
+    </call>
+    <log category="INFO" level="full"/>
+</sequence>

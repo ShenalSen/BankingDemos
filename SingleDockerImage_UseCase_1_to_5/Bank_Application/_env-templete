@@ -1,0 +1,11 @@
+VITE_API_URL=https://localhost:8246
+
+VITE_WSO2_AUTH_URL=https://localhost:9446/oauth2/authorize
+VITE_WSO2_TOKEN_URL=https://localhost:9446/oauth2/token
+VITE_WSO2_SCOPE=openid role profile
+
+VITE_WSO2_CALLBACK_URL=http://localhost:5173/callback
+VITE_WSO2_LOGOUT_REDIRECT_URL=http://localhost:5173/logout
+
+VITE_WSO2_CLIENT_ID=<client_id>
+VITE_WSO2_CLIENT_SECRET=<client_secret>

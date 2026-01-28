@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<localEntry key="smtpconnection" xmlns="http://ws.apache.org/ns/synapse">
+  <email.init>
+    <connectionType>SMTP</connectionType>
+    <host>localhost</host>
+    <port>1025</port>
+    <requireAuthentication>false</requireAuthentication>
+    <username>anything</username>
+    <password>anything</password>
+    <name>smtpconnection</name>
+  </email.init>
+</localEntry>

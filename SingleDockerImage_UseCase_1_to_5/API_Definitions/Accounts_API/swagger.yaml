@@ -1,0 +1,311 @@
+openapi: 3.0.1
+info:
+  title: AccountsAPI
+  version: 1.0.0
+servers:
+ -
+  url: http://localhost:9093/
+security:
+ -
+  default: []
+paths:
+  /accounts:
+    post:
+      summary: Create a new account.
+      description: "This endpoint allows the creation of a new account with the specified type, currency, and initial balance."
+      requestBody:
+        description: Account creation request.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                account_type:
+                  type: string
+                  example: CHECKING
+                currency:
+                  type: string
+                  example: USD
+                customer_id:
+                  type: string
+                  example: "12345"
+                initial_balance:
+                  type: number
+                  example: 2000
+        required: true
+      responses:
+        "201":
+          description: Account successfully created.
+          content:
+            application/json:
+              example:
+                account_id: e5645824-3
+                account_type: CHECKING
+                currency: USD
+                balance: 2000
+                created_at: 2024-10-15T09:04:55.327348287Z
+                status: ACTIVE
+                customer_id: "12345"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+    get:
+      summary: Retrieve all accounts.
+      description: This endpoint fetches a list of all accounts.
+      responses:
+        "200":
+          description: Accounts retrieved successfully.
+          content:
+            application/json:
+              example:
+                - account_id: e5645824-3
+                  account_type: CHECKING
+                  currency: USD
+                  balance: 2000
+                  created_at: 2024-10-15T09:04:55.327348287Z
+                  status: ACTIVE
+                  customer_id: "12345"
+                - account_id: a1234567-b
+                  account_type: SAVINGS
+                  currency: EUR
+                  balance: 1500
+                  created_at: 2024-10-16T10:00:00.000000000Z
+                  status: ACTIVE
+                  customer_id: "67890"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+  /accounts/{account_id}:
+    get:
+      summary: Retrieve account details.
+      description: This endpoint fetches details of an account by account ID.
+      parameters:
+       -
+        name: account_id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Account details retrieved successfully.
+          content:
+            application/json:
+              example:
+                account_id: e5645824-3
+                account_type: CHECKING
+                currency: USD
+                balance: 2000
+                created_at: 2024-10-15T09:04:55.327348287Z
+                status: ACTIVE
+                customer_id: "12345"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+    patch:
+      summary: "Update account details, deposit, withdraw, or disable account."
+      description: "Use this endpoint to update account type, change status, deposit or withdraw funds, or disable the account."
+      parameters:
+       -
+        name: account_id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      requestBody:
+        description: Request body varies based on the action to be performed.
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              updateAccount:
+                summary: Update Account Type
+                value:
+                  account_type: SAVINGS
+              disableAccount:
+                summary: Disable Account
+                value:
+                  status: DISABLED
+              depositFunds:
+                summary: Deposit Funds
+                value:
+                  amount: 500
+              withdrawFunds:
+                summary: Withdraw Funds
+                value:
+                  amount: 200
+        required: true
+      responses:
+        "200":
+          description: Operation performed successfully.
+          content:
+            application/json:
+              examples:
+                updateResponse:
+                  summary: Account Update Response
+                  value:
+                    message: Account updated successfully
+                disableResponse:
+                  summary: Disable Account Response
+                  value:
+                    message: Account disabled successfully
+                depositResponse:
+                  summary: Deposit Response
+                  value:
+                    message: Deposit successful
+                withdrawalResponse:
+                  summary: Withdrawal Response
+                  value:
+                    message: Withdrawal successful
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+  /accounts/customer/{customer_id}:
+    get:
+      summary: Retrieve accounts by customer ID.
+      description: This endpoint fetches all accounts associated with a specific customer ID.
+      parameters:
+       -
+        name: customer_id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Accounts retrieved successfully for the specified customer.
+          content:
+            application/json:
+              example:
+                - account_id: e5645824-3
+                  account_type: CHECKING
+                  currency: USD
+                  balance: 2000
+                  created_at: 2024-10-15T09:04:55.327348287Z
+                  status: ACTIVE
+                  customer_id: "12345"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+  /transfers:
+    post:
+      summary: Transfer funds between accounts.
+      description: This endpoint allows transferring funds from one account to another.
+      requestBody:
+        description: Transfer request.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fromAccountNumber:
+                  type: string
+                  example: 43c51b6b-1
+                toAccountNumber:
+                  type: string
+                  example: cdb12884-a
+                amount:
+                  type: number
+                  example: 300
+        required: true
+      responses:
+        "200":
+          description: Transfer successful.
+          content:
+            application/json:
+              example:
+                message: Transfer successful
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+components:
+  securitySchemes:
+    default:
+      type: oauth2
+      flows:
+        implicit:
+          authorizationUrl: https://test.com
+          scopes: {}
+x-wso2-api-key-header: ApiKey
+x-wso2-auth-header: Authorization
+x-wso2-cors:
+  corsConfigurationEnabled: false
+  accessControlAllowOrigins:
+   - '*'
+  accessControlAllowCredentials: false
+  accessControlAllowHeaders:
+   - authorization
+   - Access-Control-Allow-Origin
+   - Content-Type
+   - SOAPAction
+   - apikey
+   - Internal-Key
+  accessControlAllowMethods:
+   - GET
+   - PUT
+   - POST
+   - DELETE
+   - PATCH
+   - OPTIONS
+x-wso2-production-endpoints:
+  urls:
+   - http://localhost:9093/
+  type: http
+x-wso2-sandbox-endpoints:
+  urls:
+   - http://localhost:9093/
+  type: http
+x-wso2-basePath: /accountsapi/1.0.0
+x-wso2-transports:
+ - http
+ - https
+x-wso2-application-security:
+  security-types:
+   - oauth2
+  optional: false
+x-wso2-response-cache:
+  enabled: false
+  cacheTimeoutInSeconds: 300

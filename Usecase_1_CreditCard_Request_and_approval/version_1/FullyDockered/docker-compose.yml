@@ -1,0 +1,128 @@
+version: "3.2"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: credit-card-request-v1-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: banking_db
+      MYSQL_USER: bank_user
+      MYSQL_PASSWORD: bank_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ../../../Common/CIB_CreditInformationBureau/Database_schemas/schemas/application_schema.sql:/docker-entrypoint-initdb.d/schemas/application_schema.sql
+      - ../../../Common/CIB_CreditInformationBureau/Database_schemas/data/application_data.sql:/docker-entrypoint-initdb.d/data/application_data.sql
+      - ../../../Common/CMS_CreditCardManagementSystem/Database_schemas/schemas/requests_schema.sql:/docker-entrypoint-initdb.d/schemas/requests_schema.sql
+      - ../../../Common/CMS_CreditCardManagementSystem/Database_schemas/data/requests_data.sql:/docker-entrypoint-initdb.d/data/requests_data.sql
+      - ../../../Common/CoreBank/Database_schemas/schemas/credit_card_authorization_schema.sql:/docker-entrypoint-initdb.d/schemas/credit_card_authorization_schema.sql
+      - ../../../Common/CoreBank/Database_schemas/schemas/credit_card_details_schema.sql:/docker-entrypoint-initdb.d/schemas/credit_card_details_schema.sql
+      - ../../../Common/CoreBank/Database_schemas/schemas/credit_rating_schema.sql:/docker-entrypoint-initdb.d/schemas/credit_rating_schema.sql
+      - ../../../Common/CoreBank/Database_schemas/schemas/user_schema.sql:/docker-entrypoint-initdb.d/schemas/user_schema.sql
+      - ../../../Common/CoreBank/Database_schemas/data/user_data.sql:/docker-entrypoint-initdb.d/data/user_data.sql
+      - ../../../Common/CoreBank/Database_schemas/data/credit_rating_data.sql:/docker-entrypoint-initdb.d/data/credit_rating_data.sql
+      - ../../../Common/CoreBank/Database_schemas/data/credit_card_details_data.sql:/docker-entrypoint-initdb.d/data/credit_card_details_data.sql
+      - ../../../Common/CoreBank/Database_schemas/data/credit_card_authorization_data.sql:/docker-entrypoint-initdb.d/data/credit_card_authorization_data.sql
+      - ./init.sh:/docker-entrypoint-initdb.d/init.sh
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 7
+    networks:
+      - backend-network
+
+  cms:
+    image: cms-service:0.1.0
+    container_name: cms
+    ports:
+      - "9090:9090"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: banking_db
+      DB_USER: bank_user
+      DB_PASSWORD: bank_password
+    depends_on:
+      - mysql
+    networks:
+      - backend-network
+
+  core-bank:
+    image: core-bank:0.1.0
+    container_name: core-bank
+    ports:
+      - "9095:9095"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: banking_db
+      DB_USER: bank_user
+      DB_PASSWORD: bank_password
+    depends_on:
+      - mysql
+    networks:
+      - backend-network
+
+  cib:
+    image: cib-service:0.1.0
+    container_name: cib
+    ports:
+      - "9091:9091"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: banking_db
+      DB_USER: bank_user
+      DB_PASSWORD: bank_password
+    depends_on:
+      - mysql
+    networks:
+      - backend-network
+
+  bre:
+    image: business-rules-engine:0.1.0
+    container_name: bre
+    ports:
+      - "9094:9094"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: banking_db
+      DB_USER: bank_user
+      DB_PASSWORD: bank_password
+    depends_on:
+      - mysql
+    networks:
+      - backend-network
+
+  api-manager:
+    image: wso2/wso2am:4.4.0
+    ports:
+      - 9444:9443
+      - 8244:8243
+      - 8281:8280 
+    healthcheck:
+      test: ["CMD", "nc", "-z","localhost", "9444"]
+      interval: 10s
+      retries: 20
+
+  creditcard-request-version1:
+    image: credit_card_request_and_approval:1.0.0_SNAPSHOT  
+    ports:
+      - 8290:8290
+      - 8253:8253
+      - 9164:9164
+    environment:
+      - MI_HOST=creditcard-request-version1
+      - MI_PORT=8290
+    depends_on:
+      api-manager:
+        condition: service_healthy
+
+networks:
+  backend-network:
+    driver: bridge
+

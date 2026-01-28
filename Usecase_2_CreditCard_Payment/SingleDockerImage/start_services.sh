@@ -1,0 +1,41 @@
+#!/bin/bash
+
+# Start MySQL database
+echo "Starting MySQL Service..."
+service mysql start
+
+# Wait for MySQL to be ready
+until mysqladmin ping --silent; do
+    echo "Waiting for MySQL to start..."
+    sleep 2
+done
+echo "MySQL is up and running."
+
+# Start all Ballerina services
+echo "Starting FRM Service..."
+cd /home/wso2/Common/FRM/
+java -jar /home/wso2/Common/FRM/target/bin/FRM.jar  &
+
+echo "Starting CoreBank Service..."
+cd /home/wso2/Common/CoreBank/
+java -jar /home/wso2/Common/CoreBank/target/bin/CoreBank.jar  &
+
+echo "Starting WSO2 API Manager..."
+/home/wso2carbon/wso2am/bin/api-manager.sh &
+
+# Define the log file location
+APIM_LOG_FILE="/home/wso2carbon/wso2am/repository/logs/wso2carbon.log"
+
+# Wait for the API Manager to fully start by checking the log file for a specific message
+echo "Waiting for WSO2 API Manager to start..."
+while ! grep -q "Mgt Console URL" "$APIM_LOG_FILE"; do
+    sleep 5
+done
+
+echo "WSO2 API Manager has started."
+
+# Now start the Micro Integrator
+echo "Starting Micro Integrator..."
+/home/wso2carbon/wso2mi/bin/micro-integrator.sh
+
+

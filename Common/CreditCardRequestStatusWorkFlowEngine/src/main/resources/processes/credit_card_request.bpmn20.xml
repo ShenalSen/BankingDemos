@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+             xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+             xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+             xmlns:activiti="http://activiti.org/bpmn"
+             targetNamespace="CreditCardRequestProcess">
+
+  <process id="creditCardRequestProcess" name="Credit Card Request Process" isExecutable="true">
+    <startEvent id="startEvent" name="Start"/>
+    <sequenceFlow id="flow1" sourceRef="startEvent" targetRef="updateCIB"/>
+    <serviceTask id="updateCIB" name="Update CIB Score" activiti:class="com.bank.creditCardRequest.Workflow.CIBScoreServiceTask"/>
+    <sequenceFlow id="flow3" sourceRef="updateCIB" targetRef="cibApproval"/>
+    
+    <userTask id="cibApproval" name="CIB Credit Request Approval"/>
+    <sequenceFlow id="flow2" sourceRef="cibApproval" targetRef="cibDecision"/>
+    <exclusiveGateway id="cibDecision" name="CIB Decision"/>
+    <sequenceFlow id="cibApproved" sourceRef="cibDecision" targetRef="updateStatusCIB">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${cibApproved}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="cibRejected" sourceRef="cibDecision" targetRef="updateEndStatus">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${!cibApproved}]]></conditionExpression>
+    </sequenceFlow>
+    
+    <serviceTask id="updateStatusCIB" name="Update Status" activiti:class="com.bank.creditCardRequest.Workflow.UpdateStatusServiceTask"/>
+    <sequenceFlow id="flow4" sourceRef="updateStatusCIB" targetRef="updateRating"/>
+    <serviceTask id="updateRating" name="Update Credit Rating" activiti:class="com.bank.creditCardRequest.Workflow.CoreBankRatingServiceTask"/>
+    <sequenceFlow id="flow5" sourceRef="updateRating" targetRef="creditRatingApproval"/>
+    
+    <userTask id="creditRatingApproval" name="Credit Rating Approval"/>
+    <sequenceFlow id="flow6" sourceRef="creditRatingApproval" targetRef="creditRatingDecision"/>
+    <exclusiveGateway id="creditRatingDecision" name="Credit Rating Decision"/>
+    <sequenceFlow id="ratingApproved" sourceRef="creditRatingDecision" targetRef="updateStatusCReq">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${creditRatingApproved}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="ratingRejected" sourceRef="creditRatingDecision" targetRef="updateEndStatus">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${!creditRatingApproved}]]></conditionExpression>
+    </sequenceFlow>
+
+    <serviceTask id="updateStatusCReq" name="Update Status" activiti:class="com.bank.creditCardRequest.Workflow.UpdateStatusServiceTask"/>
+    <sequenceFlow id="flow7" sourceRef="updateStatusCReq" targetRef="updateLimit"/>
+    <serviceTask id="updateLimit" name="Update Credit Limit" activiti:class="com.bank.creditCardRequest.Workflow.CreditLimitServiceTask"/>
+    <sequenceFlow id="flow8" sourceRef="updateLimit" targetRef="creditLimitApproval"/>
+    
+    <userTask id="creditLimitApproval" name="Credit Limit Approval"/>
+    <sequenceFlow id="flow9" sourceRef="creditLimitApproval" targetRef="updateEndStatus"/>
+    <serviceTask id="updateEndStatus" name="Update Status" activiti:class="com.bank.creditCardRequest.Workflow.UpdateStatusServiceTask"/>
+    <sequenceFlow id="flow10" sourceRef="updateEndStatus" targetRef="endWorkflow"/>
+
+    <endEvent id="endWorkflow" name="End Workflow"/>
+  </process>
+
+  <!-- BPMN Diagram Interchange (DI) -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+<bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="creditCardRequestProcess">
+<bpmndi:BPMNShape id="updateCIB_di" bpmnElement="updateCIB">
+<dc:Bounds x="260" y="200" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="cibApproval_di" bpmnElement="cibApproval">
+<dc:Bounds x="410" y="200" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="cibDecision_di" bpmnElement="cibDecision" isMarkerVisible="true">
+<dc:Bounds x="560" y="215" width="50" height="50"/>
+<bpmndi:BPMNLabel>
+<dc:Bounds x="620" y="233" width="64" height="14"/>
+</bpmndi:BPMNLabel>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="updateStatusCIB_di" bpmnElement="updateStatusCIB">
+<dc:Bounds x="660" y="120" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="updateRating_di" bpmnElement="updateRating">
+<dc:Bounds x="810" y="120" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="creditRatingApproval_di" bpmnElement="creditRatingApproval">
+<dc:Bounds x="960" y="120" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="creditRatingDecision_di" bpmnElement="creditRatingDecision" isMarkerVisible="true">
+<dc:Bounds x="1110" y="135" width="50" height="50"/>
+<bpmndi:BPMNLabel>
+<dc:Bounds x="1169.5" y="146" width="65" height="27"/>
+</bpmndi:BPMNLabel>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="updateStatusCReq_di" bpmnElement="updateStatusCReq">
+<dc:Bounds x="1210" y="40" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="updateLimit_di" bpmnElement="updateLimit">
+<dc:Bounds x="1360" y="40" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="creditLimitApproval_di" bpmnElement="creditLimitApproval">
+<dc:Bounds x="1510" y="40" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="startEvent_di" bpmnElement="startEvent">
+<dc:Bounds x="160" y="222" width="36" height="36"/>
+<bpmndi:BPMNLabel>
+<dc:Bounds x="166" y="258" width="24" height="14"/>
+</bpmndi:BPMNLabel>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="updateEndStatus_di" bpmnElement="updateEndStatus">
+<dc:Bounds x="1660" y="220" width="100" height="80"/>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="endWorkflow_di" bpmnElement="endWorkflow">
+<dc:Bounds x="1810" y="242" width="36" height="36"/>
+<bpmndi:BPMNLabel>
+<dc:Bounds x="1794" y="278" width="69" height="14"/>
+</bpmndi:BPMNLabel>
+</bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="flow1_di" bpmnElement="flow1">
+<di:waypoint x="196" y="240"/>
+<di:waypoint x="260" y="240"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow3_di" bpmnElement="flow3">
+<di:waypoint x="360" y="240"/>
+<di:waypoint x="410" y="240"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow2_di" bpmnElement="flow2">
+<di:waypoint x="510" y="240"/>
+<di:waypoint x="560" y="240"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="cibApproved_di" bpmnElement="cibApproved">
+<di:waypoint x="585" y="215"/>
+<di:waypoint x="585" y="160"/>
+<di:waypoint x="660" y="160"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="cibRejected_di" bpmnElement="cibRejected">
+<di:waypoint x="585" y="265"/>
+<di:waypoint x="585" y="280"/>
+<di:waypoint x="1660" y="280"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow4_di" bpmnElement="flow4">
+<di:waypoint x="760" y="160"/>
+<di:waypoint x="810" y="160"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow5_di" bpmnElement="flow5">
+<di:waypoint x="910" y="160"/>
+<di:waypoint x="960" y="160"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow6_di" bpmnElement="flow6">
+<di:waypoint x="1060" y="160"/>
+<di:waypoint x="1110" y="160"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="ratingApproved_di" bpmnElement="ratingApproved">
+<di:waypoint x="1135" y="135"/>
+<di:waypoint x="1135" y="80"/>
+<di:waypoint x="1210" y="80"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="ratingRejected_di" bpmnElement="ratingRejected">
+<di:waypoint x="1135" y="185"/>
+<di:waypoint x="1135" y="260"/>
+<di:waypoint x="1660" y="260"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow7_di" bpmnElement="flow7">
+<di:waypoint x="1310" y="80"/>
+<di:waypoint x="1360" y="80"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow8_di" bpmnElement="flow8">
+<di:waypoint x="1460" y="80"/>
+<di:waypoint x="1510" y="80"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow9_di" bpmnElement="flow9">
+<di:waypoint x="1610" y="80"/>
+<di:waypoint x="1635" y="80"/>
+<di:waypoint x="1635" y="240"/>
+<di:waypoint x="1660" y="240"/>
+</bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="flow10_di" bpmnElement="flow10">
+<di:waypoint x="1760" y="260"/>
+<di:waypoint x="1810" y="260"/>
+</bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane>
+</bpmndi:BPMNDiagram>
+</definitions>

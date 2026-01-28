@@ -1,0 +1,266 @@
+openapi: 3.0.1
+info:
+  title: Core Bank API
+  version: 1.0.0
+servers:
+  - url: /
+security:
+  - default: []
+paths:
+  /users:
+    post:
+      summary: Create a new user
+      requestBody:
+        description: User details to create a new user
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                  example: John
+                last_name:
+                  type: string
+                  example: Doe
+                email:
+                  type: string
+                  example: johndoe@example.com
+                phone:
+                  type: string
+                  example: 1234567890
+                address:
+                  type: string
+                  example: 123 Main Street, City, State, Country
+                social_security_number:
+                  type: string
+                  example: 123-456-789
+        required: true
+      responses:
+        "200":
+          description: User created successfully
+          content:
+            application/json:
+              example:
+                customer_id: abc123
+                name: John Doe
+                email: johndoe@example.com
+                phone: "1234567890"
+                address: 123 Main Street, City, State, Country
+                social_security_number: 123-456-789
+      security:
+        - default: []
+  /users/{user_id}:
+    get:
+      summary: Retrieve user details
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: abc123
+      responses:
+        "200":
+          description: User retrieved successfully
+          content:
+            application/json:
+              example:
+                customer_id: abc123
+                name: John Doe
+                email: johndoe@example.com
+                phone: "1234567890"
+                address: 123 Main Street, City, State, Country
+                social_security_number: 123-456-789
+    delete:
+      summary: Delete a user
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: abc123
+      responses:
+        "200":
+          description: User deleted successfully
+          content:
+            application/json:
+              example:
+                status: 204
+    put:
+      summary: Update user details
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: abc123
+      requestBody:
+        description: User details to update
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                last_name:
+                  type: string
+                  example: Smith
+                phone:
+                  type: string
+                  example: 012-3456789
+        required: true
+      responses:
+        "200":
+          description: User updated successfully
+          content:
+            application/json:
+              example:
+                customer_id: abc123
+                name: John Smith
+                email: johndoe@example.com
+                phone: 012-3456789
+                address: 123 Main Street, City, State, Country
+                social_security_number: 123-456-789
+  /accounts:
+    post:
+      summary: Create a new account
+      requestBody:
+        description: Account details to create a new account
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customer_id:
+                  type: string
+                  example: 01efad6a-b960-1286-aa02-817ddf6fd7fb
+                account_type:
+                  type: string
+                  example: Savings
+                currency:
+                  type: string
+                  example: USD
+                initial_deposit:
+                  type: number
+                  example: 1000.00
+        required: true
+      responses:
+        "200":
+          description: Account created successfully
+          content:
+            application/json:
+              example:
+                account_id: acc789
+                customer_id: 01efad6a-b960-1286-aa02-817ddf6fd7fb
+                account_type: Savings
+                balance: 1000.00
+                currency: USD
+                created_at: 2021-06-01T12:00:00Z
+
+  /accounts/{account_id}:
+    get:
+      summary: Retrieve account details
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: acc789
+      responses:
+        "200":
+          description: Account retrieved successfully
+          content:
+            application/json:
+              example:
+                account_id: acc789
+                customer_id: 01efad6a-b960-1286-aa02-817ddf6fd7fb
+                account_type: Savings
+                balance: 1500.00
+                currency: USD
+                created_at: 2021-06-01T12:00:00Z
+    
+    put:
+      summary: Update account details
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+            example: acc789
+      requestBody:
+        description: Request body varies based on the action to be performed.
+        content:
+          application/json:
+            schema:
+              type: object
+            examples:
+              updateAccount:
+                summary: Update Account Type
+                value:
+                  {
+                    "accountType": "SAVINGS"
+                  }
+              depositFunds:
+                summary: Deposit Funds
+                value:
+                  {
+                    "amount": 500.0
+                  }
+              withdrawFunds:
+                summary: Withdraw Funds
+                value:
+                  {
+                    "amount": -200.0
+                  }
+        required: true
+      responses:
+        "200":
+          description: Operation performed successfully.
+          content:
+            application/json:
+              examples:
+                updateResponse:
+                  summary: Account Update Response
+                  value:
+                    {
+                      "message": "Account updated successfully"
+                    }
+              
+                depositResponse:
+                  summary: Deposit Response
+                  value:
+                    {
+                      "message": "Deposit successful"
+                    }
+                withdrawalResponse:
+                  summary: Withdrawal Response
+                  value:
+                    {
+                      "message": "Withdrawal successful"
+                    }
+      security:
+        - default: []
+
+components:
+  securitySchemes:
+    default:
+      type: oauth2
+      flows:
+        implicit:
+          authorizationUrl: https://test.com
+          scopes: {}
+x-wso2-api-key-header: ApiKey
+x-wso2-auth-header: Authorization
+x-wso2-cors:
+  corsConfigurationEnabled: false
+  accessControlAllowOrigins:
+    - '*'
+  accessControlAllowMethods:
+    - GET
+    - POST
+    - PUT
+    - DELETE

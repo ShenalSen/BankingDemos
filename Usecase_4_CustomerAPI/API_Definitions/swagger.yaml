@@ -1,0 +1,288 @@
+openapi: 3.0.1
+info:
+  title: CustomerAPI
+  version: 1.0.0
+servers:
+ -
+  url: http://localhost:9092/crm/
+security:
+ -
+  default: []
+paths:
+  /customers/{customer_id}:
+    get:
+      parameters:
+       -
+        name: customer_id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+          format: string
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              example:
+                customer_id: 01ef8076-ff54-184e-8d27-c2bdd41694ee
+                user_name: bank_user1
+                first_name: John
+                last_name: Doe
+                email: johndoe@example.com
+                phone_number: "1234567890"
+                address: "123 Main Street, City, State, Country"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+    put:
+      parameters:
+       -
+        name: customer_id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+          format: string
+      requestBody:
+        description: Update customer details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                address:
+                  type: string
+            example:
+              address: "456 New Street, City, State, Country"
+        required: true
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              example:
+                customer_id: 01ef8076-ff54-184e-8d27-c2bdd41694ee
+                user_name: bank_user1
+                first_nameame: John
+                last_name: Doe
+                email: johndoe@example.com
+                phone_number: "1234567890"
+                address: "456 New Street, City, State, Country"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+    delete:
+      parameters:
+       -
+        name: customer_id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+          format: string
+      responses:
+        "204":
+          description: No Content
+          content:
+            application/json:
+              example:
+                status: 204
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+  /customers/username/{username}:
+    get:
+      parameters:
+       -
+        name: username
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+          format: string
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              example:
+                customer_id: 01ef8076-ff54-184e-8d27-c2bdd41694ee
+                user_name: bank_user1
+                first_name: John
+                last_name: Doe
+                email: johndoe@example.com
+                phone_number: "1234567890"
+                address: "123 Main Street, City, State, Country"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+  /customers:
+    post:
+      parameters: []
+      requestBody:
+        description: Create a new customer
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_name:
+                  type: string
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                email:
+                  type: string
+                phone_number:
+                  type: string
+                address:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: string
+            example:
+              user_name: bank_user1
+              first_name: John
+              last_name: Doe
+              email: johndoe@example.com
+              phone_number: "1234567890"
+              address: "123 Main Street, City, State, Country"
+              password: user123
+              role: bank_user_role
+        required: true
+      responses:
+        "201":
+          description: ok
+          content:
+            application/json:
+              example:
+                customer_id: 01ef8076-ff54-184e-8d27-c2bdd41694ee
+                first_name: John
+                last_name: Doe
+                email: johndoe@example.com
+                phone_number: "1234567890"
+                address: "123 Main Street, City, State, Country"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+    get:
+      summary: Retrieve all customers.
+      description: This endpoint fetches a list of all customers.
+      responses:
+        "200":
+          description: Customers retrieved successfully.
+          content:
+            application/json:
+              example:
+                - customer_id: 01ef8076-ff54-184e-8d27-c2bdd41694ee
+                  user_name: bank_user1
+                  first_name: John
+                  last_name: Doe
+                  email: johndoe@example.com
+                  phone_number: "1234567890"
+                  address: "123 Main Street, City, State, Country"
+                - customer_id: 02ef8076-ff54-184e-8d27-c2bdd41694ee
+                  user_name: bank_user2
+                  first_name: Jane
+                  last_name: Smith
+                  email: janesmith@example.com
+                  phone_number: "0987654321"
+                  address: "456 Elm Street, City, State, Country"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+      x-wso2-application-security:
+        security-types:
+         - oauth2
+        optional: false
+components:
+  securitySchemes:
+    default:
+      type: oauth2
+      flows:
+        implicit:
+          authorizationUrl: https://test.com
+          scopes: {}
+x-wso2-api-key-header: ApiKey
+x-wso2-auth-header: Authorization
+x-wso2-cors:
+  corsConfigurationEnabled: false
+  accessControlAllowOrigins:
+   - '*'
+  accessControlAllowCredentials: false
+  accessControlAllowHeaders:
+   - authorization
+   - Access-Control-Allow-Origin
+   - Content-Type
+   - SOAPAction
+   - apikey
+   - Internal-Key
+  accessControlAllowMethods:
+   - GET
+   - PUT
+   - POST
+   - DELETE
+   - PATCH
+   - OPTIONS
+x-wso2-production-endpoints:
+  urls:
+   - http://localhost:9092/crm/
+  type: http
+x-wso2-sandbox-endpoints:
+  urls:
+   - http://localhost:9092/crm/
+  type: http
+x-wso2-basePath: /customerapi/1.0.0
+x-wso2-transports:
+ - http
+ - https
+x-wso2-application-security:
+  security-types:
+   - oauth2
+  optional: false
+x-wso2-response-cache:
+  enabled: false
+  cacheTimeoutInSeconds: 300

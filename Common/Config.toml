@@ -1,0 +1,5 @@
+username="bank_user"
+password="bank_password"
+port=3306
+host="mysql"
+database="banking_db"
